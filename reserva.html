@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flujo de Reserva - MI UPC</title>
+    <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+    <header class="upc-topbar">
+        <div class="upc-topbar-inner">
+        <div class="brand-group">
+            <span class="brand-badge">MI UPC</span>
+            <span class="brand-subtitle">Portal Estudiantil · Reserva de Cubículos</span>
+        </div>
+        <nav class="web-nav">
+            <a href="servicios.html">Servicios</a>
+            <a href="buscar.html">Buscar cubículo</a>
+            <a href="reserva.html" class="active">Flujo reserva</a>
+            <a href="mis-reservas.html">Mis reservas</a>
+        </nav>
+        </div>
+    </header>
+
+    <div class="web-shell">
+        <aside class="web-sidebar" aria-label="Resumen de selección">
+        <div class="sidebar-profile">
+            <span class="sidebar-tag">Reserva en curso</span>
+            <p class="sidebar-name">Andrea Garcia</p>
+            <p class="sidebar-code">Código: u202400001</p>
+        </div>
+        <p class="sidebar-summary-title">Parámetros aplicados</p>
+        <ul class="sidebar-summary-list">
+            <li><span>Sede:</span> <strong data-bind="sede">San Isidro</strong></li>
+            <li><span>Fecha:</span> <strong data-bind="fechaCorta">20 nov</strong></li>
+            <li><span>Horario:</span> <strong data-bind="horario">17:00–18:00</strong></li>
+            <li><span>Capacidad:</span> <strong data-bind="personas">4 personas</strong></li>
+            <li><span>Tipo:</span> <strong data-bind="tipo">Cubículo grupal</strong></li>
+        </ul>
+        </aside>
+
+        <main class="web-main">
+        <!-- Horarios disponibles -->
+        <section id="screen-w03" class="wireframe-panel" aria-label="Horarios disponibles">
+
+            <h1 class="screen-title">Horarios disponibles</h1>
+            <p class="screen-subtitle">
+            <span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span> · <span data-bind="personas">4 personas</span> · <span data-bind="tipo">Cubículo grupal</span>
+            </p>
+
+            <div class="btn-group" style="margin-top: 0; margin-bottom: 18px;">
+            <a href="alternativas-filtros.html?pantalla=w20" class="btn-secondary">Editar búsqueda</a>
+            </div>
+
+            <div class="wf-card">
+            <h2 class="wf-card-title">Disponibilidad por horario</h2>
+            <ul class="wf-list">
+                <li>16:00–17:00 · 1 disponible</li>
+                <li><span data-bind="horario">17:00–18:00</span> · 2 disponibles</li>
+                <li>18:00–19:00 · Sin disponibilidad</li>
+            </ul>
+            </div>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title accent">Cubículo 07 · Disponible</h2>
+                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · Hasta <span data-bind="personas">4 personas</span></p>
+                <p class="wf-text">Biblioteca (<span data-bind="sede">San Isidro</span>) · Pabellón B · Piso 1</p>
+                <div class="btn-group">
+                <button type="button" class="btn-primary" data-show="screen-w04" data-cubiculo="Cubículo 07">Ver cubículo 07</button>
+                </div>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Cubículo 09 · Disponible</h2>
+                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · Hasta <span data-bind="personas">4 personas</span></p>
+                <p class="wf-text">Biblioteca (<span data-bind="sede">San Isidro</span>) · Pabellón B · Piso 2</p>
+                <div class="btn-group">
+                <button type="button" class="btn-secondary" data-show="screen-w04" data-cubiculo="Cubículo 09">Ver cubículo 09</button>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Detalle del cubículo -->
+        <section id="screen-w04" class="wireframe-panel is-hidden" aria-label="Detalle del cubículo">
+
+            <h1 class="screen-title">Detalle del cubículo</h1>
+            <p class="screen-subtitle"><span data-bind="cubiculo">Cubículo 07</span> · Disponible</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title">Tu selección</h2>
+                <p class="wf-text"><span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span></p>
+                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · Pabellón B · Piso 1</p>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Características</h2>
+                <ul class="wf-list">
+                <li>Capacidad: hasta <span data-bind="personas">4 personas</span></li>
+                <li>Tipo: <span data-bind="tipo">Cubículo grupal</span></li>
+                <li>Enchufes · Conexión wifi</li>
+                </ul>
+            </div>
+            </div>
+
+            <div class="wf-card">
+            <h2 class="wf-card-title">Uso del espacio</h2>
+            <p class="wf-text">Para estudio y trabajos grupales. Consulta las condiciones antes de confirmar.</p>
+            </div>
+
+            <div class="btn-group">
+            <button type="button" class="btn-primary" data-show="screen-w05">Seleccionar este cubículo</button>
+            <button type="button" class="btn-secondary" data-show="screen-w03">Volver a los horarios</button>
+            </div>
+        </section>
+
+        <!-- Revisar reserva -->
+        <section id="screen-w05" class="wireframe-panel is-hidden" aria-label="Revisar reserva">
+
+            <h1 class="screen-title">Revisar reserva</h1>
+            <p class="screen-subtitle">Verifica los datos antes de confirmar</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title accent"><span data-bind="cubiculo">Cubículo 07</span></h2>
+                <p class="wf-text"><span data-bind="sede">San Isidro</span> · Pabellón B · Piso 1</p>
+                <p class="wf-text"><span data-bind="fechaCorta">20 nov</span> · <span data-bind="horario">17:00–18:00</span></p>
+                <p class="wf-text">Hasta <span data-bind="personas">4 personas</span> · <span data-bind="tipo">Cubículo grupal</span></p>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Titular de la reserva</h2>
+                <p class="wf-text">Andrea Garcia · u202400001</p>
+                <p class="wf-text">Datos recuperados de tu perfil</p>
+            </div>
+            </div>
+
+            <div class="wf-card">
+            <h2 class="wf-card-title">Condiciones de uso</h2>
+            <ul class="wf-list">
+                <li>Aceptadas</li>
+                <li>Activar la reserva durante la ventana habilitada.</li>
+                <li>Cancelarla si ya no la necesitas.</li>
+            </ul>
+            </div>
+
+            <div class="btn-group">
+            <button type="button" class="btn-primary" data-show="screen-w06">Confirmar reserva</button>
+            <button type="button" class="btn-secondary" data-show="screen-w04">Editar selección</button>
+            </div>
+        </section>
+
+        <!-- Reserva confirmada -->
+        <section id="screen-w06" class="wireframe-panel is-hidden" aria-label="Reserva confirmada">
+
+            <h1 class="screen-title">Reserva confirmada</h1>
+            <p class="screen-subtitle">Tu cubículo quedó reservado</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title accent">Código DEMO-007</h2>
+                <p class="wf-text"><span data-bind="cubiculo">Cubículo 07</span> · <span data-bind="sede">San Isidro</span></p>
+                <p class="wf-text"><span data-bind="fechaCorta">20 nov</span> · <span data-bind="horario">17:00–18:00</span></p>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Estado: reservada</h2>
+                <p class="wf-text">Pendiente de activación.</p>
+                <p class="wf-text">Consulta en Mis reservas cuándo podrás activar el uso.</p>
+            </div>
+            </div>
+
+            <div class="btn-group">
+            <a href="mis-reservas.html" class="btn-primary">Ver mis reservas</a>
+            <a href="mis-reservas.html?pantalla=w09" class="btn-secondary">Cómo llegar</a>
+            </div>
+        </section>
+        </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Navegación inferior">
+        <div class="bottom-nav-inner">
+        <a href="servicios.html">Inicio</a>
+        <a href="servicios.html" class="active">Servicios</a>
+        <a href="mis-reservas.html">Reservas</a>
+        <a href="mis-reservas.html">Perfil</a>
+        </div>
+    </nav>
+
+    <script src="prototype.js"></script>
+</body>
+</html>

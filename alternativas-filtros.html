@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alternativas y Filtros - MI UPC</title>
+    <link rel="stylesheet" href="Style.css" />
+    </head>
+    <body>
+    <header class="upc-topbar">
+        <div class="upc-topbar-inner">
+        <div class="brand-group">
+            <span class="brand-badge">MI UPC</span>
+            <span class="brand-subtitle">Portal Estudiantil · Alternativas y Filtros</span>
+        </div>
+        <nav class="web-nav">
+            <a href="servicios.html">Servicios</a>
+            <a href="buscar.html">Buscar cubículo</a>
+            <a href="mis-reservas.html">Mis reservas</a>
+            <a href="alternativas-filtros.html" class="active">Alternativas y filtros</a>
+        </nav>
+        </div>
+    </header>
+
+    <div class="web-shell">
+        <aside class="web-sidebar" aria-label="Filtros actuales">
+        <div class="sidebar-profile">
+            <span class="sidebar-tag">Búsqueda activa</span>
+            <p class="sidebar-name" data-bind="sede">San Isidro</p>
+            <p class="sidebar-code">Filtros sincronizados</p>
+        </div>
+        <p class="sidebar-summary-title">Criterios vigentes</p>
+        <ul class="sidebar-summary-list">
+            <li><span>Sede:</span> <strong data-bind="sede">San Isidro</strong></li>
+            <li><span>Fecha:</span> <strong data-bind="fechaTexto">20 nov 2026</strong></li>
+            <li><span>Horario:</span> <strong data-bind="horario">17:00–18:00</strong></li>
+            <li><span>Capacidad:</span> <strong data-bind="personas">4 personas</strong></li>
+            <li><span>Tipo:</span> <strong data-bind="tipo">Cubículo grupal</strong></li>
+            <li><span>Equipo:</span> <strong data-bind="equipamiento">Con enchufes</strong></li>
+        </ul>
+        </aside>
+
+        <main class="web-main">
+        <!-- Sin disponibilidad -->
+        <section id="screen-w14" class="wireframe-panel" aria-label="Sin disponibilidad">
+
+            <h1 class="screen-title">Sin disponibilidad</h1>
+            <p class="screen-subtitle">Conservamos tu búsqueda</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title accent">No hay cubículos disponibles</h2>
+                <p class="wf-text"><span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span></p>
+                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · <span data-bind="personas">4 personas</span></p>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Encuentra otra opción</h2>
+                <p class="wf-text">Consulta espacios alternativos en la misma sede o recibe un aviso de disponibilidad.</p>
+            </div>
+            </div>
+
+            <div class="btn-group">
+            <button type="button" class="btn-primary" data-show="screen-w18">Ver espacios alternativos</button>
+            <button type="button" class="btn-secondary" data-show="screen-w15">Avisarme cuando se libere</button>
+            <button type="button" class="btn-secondary" data-show="screen-w20">Editar búsqueda</button>
+            </div>
+        </section>
+
+        <!-- Aviso de disponibilidad -->
+        <section id="screen-w15" class="wireframe-panel is-hidden" aria-label="Aviso de disponibilidad">
+
+            <h1 class="screen-title">Aviso de disponibilidad</h1>
+            <p class="screen-subtitle">Configura el aviso para esta búsqueda</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title">Criterios del aviso</h2>
+                <p class="wf-text"><span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span></p>
+                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · <span data-bind="personas">4 personas</span></p>
+                <p class="wf-text"><span data-bind="tipo">Cubículo grupal</span></p>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Dónde recibirás el aviso</h2>
+                <p class="wf-text">Notificaciones de MI UPC</p>
+                <p class="wf-text">Te avisaremos cuando se libere un cubículo con estos criterios.</p>
+            </div>
+            </div>
+
+            <p class="helper-note">El aviso no reserva el cubículo automáticamente.</p>
+
+            <div class="btn-group">
+            <button type="button" class="btn-primary" data-show="screen-w16">Guardar aviso</button>
+            <button type="button" class="btn-secondary" data-show="screen-w14">Volver a la búsqueda</button>
+            </div>
+        </section>
+
+        <!-- Aviso guardado -->
+        <section id="screen-w16" class="wireframe-panel is-hidden" aria-label="Aviso guardado">
+
+            <h1 class="screen-title">Aviso guardado</h1>
+            <p class="screen-subtitle">Tu búsqueda quedó registrada</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title accent">Aviso activado</h2>
+                <p class="wf-text"><span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span></p>
+                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · <span data-bind="personas">4 personas</span></p>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Te avisaremos en MI UPC</h2>
+                <p class="wf-text">Recibirás una notificación cuando se libere un cubículo que coincida con tu búsqueda.</p>
+            </div>
+            </div>
+
+            <div class="btn-group">
+            <a href="servicios.html" class="btn-primary">Volver a servicios</a>
+            <button type="button" class="btn-secondary" data-show="screen-w17">Simular aviso recibido</button>
+            </div>
+
+            <p class="helper-note">Podrás revisar la disponibilidad desde el aviso recibido.</p>
+        </section>
+
+        <!-- Notificaciones -->
+        <section id="screen-w17" class="wireframe-panel is-hidden" aria-label="Notificaciones">
+
+            <h1 class="screen-title">Notificaciones</h1>
+            <p class="screen-subtitle">Un cubículo coincide con tu búsqueda</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title accent">Se liberó un cubículo</h2>
+                <p class="wf-text">Cubículo 07 · <span data-bind="sede">San Isidro</span></p>
+                <p class="wf-text"><span data-bind="fechaCorta">20 nov</span> · <span data-bind="horario">17:00–18:00</span></p>
+                <p class="wf-text">Capacidad: hasta <span data-bind="personas">4 personas</span></p>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Coincide con tus criterios</h2>
+                <p class="wf-text">Revisa la disponibilidad y continúa con tu reserva.</p>
+            </div>
+            </div>
+
+            <div class="btn-group">
+            <a href="reserva.html" class="btn-primary">Ver cubículo disponible</a>
+            </div>
+
+            <p class="helper-note">El aviso no garantiza la reserva hasta que la confirmes.</p>
+        </section>
+
+        <!-- Espacios alternativos -->
+        <section id="screen-w18" class="wireframe-panel is-hidden" aria-label="Espacios alternativos">
+
+
+            <h1 class="screen-title">Espacios alternativos</h1>
+            <p class="screen-subtitle">Opciones en <span data-bind="sede">San Isidro</span></p>
+
+            <div class="wf-card">
+            <h2 class="wf-card-title">Búsqueda original</h2>
+            <p class="wf-text"><span data-bind="fechaCorta">20 nov</span> · <span data-bind="horario">17:00–18:00</span> · <span data-bind="personas">4 personas</span></p>
+            <p class="wf-text">Sin cubículos disponibles</p>
+            </div>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title accent">Sala grupal 02 · Disponible</h2>
+                <p class="wf-text">Misma sede y horario</p>
+                <p class="wf-text">Hasta 6 personas · Piso 2</p>
+                <p class="wf-text">Cambia el tipo de espacio</p>
+                <div class="btn-group">
+                <button type="button" class="btn-primary" data-show="screen-w19">Ver sala grupal 02</button>
+                </div>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Cubículo 09 · Disponible</h2>
+                <p class="wf-text">Misma sede · Hasta <span data-bind="personas">4 personas</span></p>
+                <p class="wf-text">18:00–19:00</p>
+                <p class="wf-text">Cambia el horario</p>
+                <div class="btn-group">
+                <button type="button" class="btn-secondary" data-show="screen-w19">Ver cubículo 09</button>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Detalle de alternativa -->
+        <section id="screen-w19" class="wireframe-panel is-hidden" aria-label="Detalle de alternativa">
+
+
+            <h1 class="screen-title">Detalle de alternativa</h1>
+            <p class="screen-subtitle">Sala grupal 02 · Disponible</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title">Mismo horario, otro espacio</h2>
+                <p class="wf-text"><span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span></p>
+                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · Biblioteca · Piso 2</p>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title">Características</h2>
+                <p class="wf-text">Hasta 6 personas</p>
+                <p class="wf-text">Mesa grupal · Sillas · Enchufes</p>
+            </div>
+            </div>
+
+            <div class="wf-card">
+            <h2 class="wf-card-title">Comparada con tu búsqueda</h2>
+            <p class="wf-text">Conserva sede, fecha y horario.</p>
+            <p class="wf-text">El tipo cambia de cubículo a sala grupal.</p>
+            </div>
+
+            <div class="btn-group">
+            <a href="reserva.html" class="btn-primary">Seleccionar sala grupal 02</a>
+            <button type="button" class="btn-secondary" data-show="screen-w18">Volver a alternativas</button>
+            </div>
+        </section>
+
+        <!-- Editar búsqueda (Interactivo) -->
+        <section id="screen-w20" class="wireframe-panel is-hidden" aria-label="Editar búsqueda">
+
+            <h1 class="screen-title">Editar búsqueda</h1>
+            <p class="screen-subtitle">Ajusta los filtros conservados</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card-outline">
+                <label for="edit-sede" class="wf-card-title">
+                <span>Sede</span>
+                <span class="badge-cambiar">Cambiar</span>
+                </label>
+                <select id="edit-sede" class="filter-control" data-filter="sede">
+                <option value="San Isidro">San Isidro</option>
+                <option value="Monterrico">Monterrico</option>
+                <option value="San Miguel">San Miguel</option>
+                <option value="Villa">Villa</option>
+                </select>
+            </div>
+
+            <div class="wf-card-outline">
+                <label for="edit-fecha" class="wf-card-title">
+                <span>Fecha</span>
+                <span class="badge-cambiar">Cambiar</span>
+                </label>
+                <input type="date" id="edit-fecha" value="2026-11-20" class="filter-control" data-filter="fecha" />
+            </div>
+
+            <div class="wf-card-outline">
+                <label for="edit-horario" class="wf-card-title">
+                <span>Horario actualizado</span>
+                <span class="badge-cambiar">Cambiar</span>
+                </label>
+                <select id="edit-horario" class="filter-control" data-filter="horario">
+                <option value="08:00–09:00">08:00–09:00</option>
+                <option value="10:00–11:00">10:00–11:00</option>
+                <option value="14:00–15:00">14:00–15:00</option>
+                <option value="16:00–17:00" selected>16:00–17:00</option>
+                <option value="17:00–18:00">17:00–18:00</option>
+                <option value="18:00–19:00">18:00–19:00</option>
+                <option value="20:00–21:00">20:00–21:00</option>
+                </select>
+            </div>
+
+            <div class="wf-card-outline">
+                <label for="edit-personas" class="wf-card-title">
+                <span>Cantidad de personas</span>
+                <span class="badge-cambiar">Cambiar</span>
+                </label>
+                <select id="edit-personas" class="filter-control" data-filter="personas">
+                <option value="2 personas">2 personas</option>
+                <option value="3 personas">3 personas</option>
+                <option value="4 personas" selected>4 personas</option>
+                <option value="5 personas">5 personas</option>
+                <option value="6 personas">6 personas</option>
+                </select>
+            </div>
+
+            <div class="wf-card-outline">
+                <label for="edit-tipo" class="wf-card-title">
+                <span>Tipo de espacio</span>
+                <span class="badge-cambiar">Cambiar</span>
+                </label>
+                <select id="edit-tipo" class="filter-control" data-filter="tipo">
+                <option value="Cubículo grupal" selected>Cubículo grupal</option>
+                <option value="Cubículo con pantalla">Cubículo con pantalla</option>
+                <option value="Sala grupal">Sala grupal</option>
+                </select>
+            </div>
+
+            <div class="wf-card-outline">
+                <label for="edit-equipamiento" class="wf-card-title">
+                <span>Equipamiento</span>
+                <span class="badge-cambiar">Cambiar</span>
+                </label>
+                <select id="edit-equipamiento" class="filter-control" data-filter="equipamiento">
+                <option value="Con enchufes" selected>Con enchufes</option>
+                <option value="Con pizarra">Con pizarra</option>
+                <option value="Con pantalla LED">Con pantalla LED</option>
+                </select>
+            </div>
+            </div>
+
+            <div class="btn-group">
+            <button type="button" class="btn-primary" data-show="screen-w21">Aplicar filtros</button>
+            <button type="button" class="btn-secondary" data-show="screen-w14">Volver sin aplicar</button>
+            </div>
+        </section>
+
+        <!-- Resultados actualizados -->
+        <section id="screen-w21" class="wireframe-panel is-hidden" aria-label="Resultados actualizados">
+
+            <h1 class="screen-title">Resultados actualizados</h1>
+            <p class="screen-subtitle">Filtros aplicados a tu búsqueda</p>
+
+            <div class="desktop-grid-2">
+            <div class="wf-card">
+                <h2 class="wf-card-title">Tu búsqueda actual</h2>
+                <p class="wf-text"><span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span></p>
+                <p class="wf-text"><span data-bind="horario">16:00–17:00</span> · <span data-bind="personas">4 personas</span></p>
+                <p class="wf-text"><span data-bind="tipo">Cubículo grupal</span> · <span data-bind="equipamiento">Con enchufes</span></p>
+            </div>
+
+            <div class="wf-card">
+                <h2 class="wf-card-title accent">Cubículo 03 · Disponible</h2>
+                <p class="wf-text"><span data-bind="horario">16:00–17:00</span> · Hasta <span data-bind="personas">4 personas</span></p>
+                <p class="wf-text">Biblioteca (<span data-bind="sede">San Isidro</span>) · Pabellón B · Piso 1</p>
+                <div class="btn-group">
+                <a href="reserva.html" class="btn-primary">Ver cubículo 03</a>
+                </div>
+            </div>
+            </div>
+
+            <div class="btn-group">
+            <button type="button" class="btn-secondary" data-show="screen-w20">Editar búsqueda</button>
+            </div>
+
+            <p class="helper-note">Se actualizó la búsqueda sin reiniciar tus filtros.</p>
+        </section>
+        </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Navegación inferior">
+        <div class="bottom-nav-inner">
+        <a href="servicios.html">Inicio</a>
+        <a href="servicios.html" class="active">Servicios</a>
+        <a href="mis-reservas.html">Reservas</a>
+        <a href="mis-reservas.html">Perfil</a>
+        </div>
+    </nav>
+
+    <script src="prototype.js"></script>
+</body>
+</html>
