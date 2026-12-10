@@ -4,9 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mis Reservas - MI UPC</title>
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.9/bootstrap-modal.css" />
     <link rel="stylesheet" href="style.css" />
     </head>
-    <body>
+    <body data-state="reserva">
     <header class="upc-topbar">
         <div class="upc-topbar-inner">
         <div class="brand-group">
@@ -34,7 +35,7 @@
             <li><span>Sede:</span> <strong data-bind="sede">San Isidro</strong></li>
             <li><span>Fecha:</span> <strong data-bind="fechaCorta">20 nov</strong></li>
             <li><span>Horario:</span> <strong data-bind="horario">17:00–18:00</strong></li>
-            <li><span>Capacidad:</span> <strong data-bind="personas">4 personas</strong></li>
+            <li><span>Capacidad:</span> <strong data-bind="capacidadTexto">4 personas</strong></li>
         </ul>
         </aside>
 
@@ -43,22 +44,27 @@
         <section id="screen-w07" class="wireframe-panel" aria-label="Mis reservas">
 
             <h1 class="screen-title">Mis reservas</h1>
-            <p class="screen-subtitle">Próximas reservas</p>
+            <p class="screen-subtitle">Próximas reservas · Reserva simulada</p>
 
-            <div class="wf-card">
-            <h2 class="wf-card-title accent"><span data-bind="cubiculo">Cubículo 07</span> · Reservada</h2>
+            <div class="wf-card" data-estados="reservada activa">
+            <h2 class="wf-card-title accent"><span data-bind="cubiculo">Cubículo 07</span> · <span data-bind="estadoTexto">Reservada</span></h2>
             <p class="wf-text"><span data-bind="fechaCorta">20 nov</span> · <span data-bind="horario">17:00–18:00</span></p>
-            <p class="wf-text"><span data-bind="sede">San Isidro</span> · Pabellón B · Piso 1</p>
+            <p class="wf-text"><span data-bind="ubicacion">Biblioteca (San Isidro) · Pabellón B · Piso 1</span></p>
             <p class="wf-text">Código DEMO-007</p>
             <div class="btn-group">
                 <button type="button" class="btn-primary" data-show="screen-w08">Ver detalle de la reserva</button>
-                <button type="button" class="btn-secondary" data-show="screen-w12">Ir a activar reserva</button>
+                <button type="button" class="btn-secondary" data-show="screen-w12" data-estados="reservada">Ir a activar reserva</button>
             </div>
             </div>
 
-            <div class="wf-card">
+            <div class="wf-card" data-estados="reservada activa">
             <h2 class="wf-card-title">Tu reserva, en un solo lugar</h2>
             <p class="wf-text">Consulta su estado, ubicación y las acciones disponibles.</p>
+            </div>
+
+            <div class="wf-card is-hidden" data-estados="cancelada">
+            <h2 class="wf-card-title">No tienes próximas reservas</h2>
+            <p class="wf-text">Puedes buscar otro cubículo y confirmar una nueva reserva simulada.</p>
             </div>
 
             <div class="btn-group">
@@ -77,19 +83,19 @@
             <div class="wf-card">
                 <h2 class="wf-card-title"><span data-bind="cubiculo">Cubículo 07</span></h2>
                 <p class="wf-text"><span data-bind="fechaCorta">20 nov</span> · <span data-bind="horario">17:00–18:00</span></p>
-                <p class="wf-text"><span data-bind="sede">San Isidro</span> · Pabellón B · Piso 1</p>
+                <p class="wf-text"><span data-bind="ubicacion">Biblioteca (San Isidro) · Pabellón B · Piso 1</span></p>
             </div>
 
             <div class="wf-card">
-                <h2 class="wf-card-title accent">Estado: reservada</h2>
-                <p class="wf-text">Tu espacio está reservado.</p>
-                <p class="wf-text">La activación estará disponible en la ventana indicada por Biblioteca.</p>
+                <h2 class="wf-card-title accent">Estado: <span data-bind="estado">reservada</span></h2>
+                <p class="wf-text" data-bind="estadoDescripcion">Tu espacio está reservado.</p>
+                <p class="wf-text" data-estados="reservada">Simulación: la activación no tiene restricciones horarias.</p>
             </div>
             </div>
 
             <div class="btn-group">
             <button type="button" class="btn-primary" data-show="screen-w09">Cómo llegar</button>
-            <button type="button" class="btn-secondary" data-show="screen-w10">Cancelar reserva</button>
+            <button type="button" class="btn-secondary" data-show="screen-w10" data-estados="reservada activa">Cancelar reserva</button>
             <button type="button" class="btn-secondary" data-show="screen-w07">Volver a mis reservas</button>
             </div>
         </section>
@@ -102,7 +108,7 @@
 
             <div class="wf-card">
             <h2 class="wf-card-title">Ubicación</h2>
-            <p class="wf-text">Biblioteca (<span data-bind="sede">San Isidro</span>) · Pabellón B · Piso 1</p>
+            <p class="wf-text"><span data-bind="ubicacion">Biblioteca (San Isidro) · Pabellón B · Piso 1</span></p>
             </div>
 
             <div id="croquis-container" class="croquis-box">
@@ -111,7 +117,7 @@
                 <div class="croquis-zone croquis-cubiculo" data-bind="cubiculo">Cubículo 07</div>
                 <div class="croquis-pasillo">Pasillo central</div>
                 <div class="croquis-zone">Entrada</div>
-                <div class="croquis-zone">Piso 1</div>
+                <div class="croquis-zone" data-bind="piso">Piso 1</div>
             </div>
             </div>
             <p class="helper-note">Croquis ilustrativo, sin escala.</p>
@@ -135,33 +141,10 @@
         </section>
 
         <!-- Cancelar reserva -->
-        <section id="screen-w10" class="wireframe-panel is-hidden" aria-label="Cancelar reserva">
-            
-
-            <h1 class="screen-title">Cancelar reserva</h1>
-            <p class="screen-subtitle">Revisa la reserva que vas a liberar</p>
-
-            <div class="desktop-grid-2">
-            <div class="wf-card">
-                <h2 class="wf-card-title accent">¿Cancelar <span data-bind="cubiculo">Cubículo 07</span>?</h2>
-                <p class="wf-text"><span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span></p>
-                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · Código DEMO-007</p>
-            </div>
-
-            <div class="wf-card">
-                <h2 class="wf-card-title">El espacio quedará libre</h2>
-                <p class="wf-text">Otra persona podrá reservar este horario.</p>
-            </div>
-            </div>
-
-            <div class="btn-group">
-            <button type="button" class="btn-primary" data-show="screen-w11">Sí, cancelar reserva</button>
-            <button type="button" class="btn-secondary" data-show="screen-w08">Conservar mi reserva</button>
-            </div>
-        </section>
 
         <!-- Reserva cancelada -->
-        
+        <section id="screen-w11" class="wireframe-panel is-hidden" aria-label="Reserva cancelada">
+
             <h1 class="screen-title">Reserva cancelada</h1>
             <p class="screen-subtitle">La cancelación se realizó correctamente</p>
 
@@ -182,33 +165,6 @@
             <button type="button" class="btn-primary" data-show="screen-w07">Volver a mis reservas</button>
             <a href="buscar.html" class="btn-secondary">Buscar otro cubículo</a>
             </div>
-        </section>
-
-        <!-- Activar mi reserva -->
-        <section id="screen-w12" class="wireframe-panel is-hidden" aria-label="Activar mi reserva">
-
-            <h1 class="screen-title">Activar mi reserva</h1>
-            <p class="screen-subtitle">Ventana de activación habilitada</p>
-
-            <div class="desktop-grid-2">
-            <div class="wf-card">
-                <h2 class="wf-card-title accent"><span data-bind="cubiculo">Cubículo 07</span> · Reservada</h2>
-                <p class="wf-text"><span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span></p>
-                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · Código DEMO-007</p>
-            </div>
-
-            <div class="wf-card">
-                <h2 class="wf-card-title">Ya puedes activar el uso</h2>
-                <p class="wf-text">La ventana de activación está abierta. Confirma que utilizarás el cubículo.</p>
-            </div>
-            </div>
-
-            <div class="btn-group">
-            <button type="button" class="btn-primary" data-show="screen-w13">Activar mi reserva</button>
-            <button type="button" class="btn-secondary" data-show="screen-w09">Cómo llegar</button>
-            </div>
-
-            <p class="helper-note">Escenario de diseño: activación disponible según las reglas de Biblioteca.</p>
         </section>
 
         <!-- Reserva activa -->
@@ -247,6 +203,55 @@
         </div>
     </nav>
 
+    <div id="screen-w10" class="modal miupc-modal" tabindex="-1" aria-labelledby="screen-w10-titulo" aria-describedby="screen-w10-mensaje" aria-hidden="true" data-confirmacion="cancelada" data-espacio="reserva">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h2 id="screen-w10-titulo" class="modal-title">Cancelar reserva</h2>
+            <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Cerrar confirmación">&times;</button>
+            </div>
+            <div class="modal-body">
+            <p id="screen-w10-mensaje" class="wf-text">¿Deseas cancelar esta reserva? El espacio quedará libre y dejará de aparecer en Próximas reservas.</p>
+            <div class="wf-card">
+                <h3 class="wf-card-title" data-bind="cubiculo">Cubículo 07</h3>
+                <p class="wf-text" data-bind="ubicacion">Biblioteca (San Isidro) · Pabellón B · Piso 1</p>
+                <p class="wf-text"><span data-bind="fechaTexto">20 nov 2026</span> · <span data-bind="horario">17:00–18:00</span></p>
+                <p class="wf-text">Hasta <span data-bind="capacidadTexto">4 personas</span> · <span data-bind="tipo">Cubículo grupal</span></p>
+            </div>
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn-secondary" data-bs-dismiss="modal" data-modal-volver>Conservar mi reserva</button>
+            <button type="button" class="btn-primary btn-destructive" data-modal-confirmar>Sí, cancelar reserva</button>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div id="screen-w12" class="modal miupc-modal" tabindex="-1" aria-labelledby="screen-w12-titulo" aria-describedby="screen-w12-mensaje" aria-hidden="true" data-confirmacion="activa" data-espacio="reserva">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h2 id="screen-w12-titulo" class="modal-title">Activar mi reserva</h2>
+            <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Cerrar confirmación">&times;</button>
+            </div>
+            <div class="modal-body">
+            <p id="screen-w12-mensaje" class="wf-text">Confirma que utilizarás este espacio. Simulación: la activación no tiene restricciones horarias.</p>
+            <div class="wf-card">
+                <h3 class="wf-card-title" data-bind="cubiculo">Cubículo 07</h3>
+                <p class="wf-text" data-bind="ubicacion">Biblioteca (San Isidro) · Pabellón B · Piso 1</p>
+                <p class="wf-text"><span data-bind="fechaTexto">20 nov 2026</span> · <span data-bind="horario">17:00–18:00</span></p>
+                <p class="wf-text">Hasta <span data-bind="capacidadTexto">4 personas</span> · <span data-bind="tipo">Cubículo grupal</span></p>
+            </div>
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn-secondary" data-bs-dismiss="modal" data-modal-volver>Volver sin activar</button>
+            <button type="button" class="btn-primary" data-modal-confirmar>Activar mi reserva</button>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="vendor/bootstrap-5.3.9/bootstrap.min.js"></script>
     <script src="prototype.js"></script>
 </body>
 </html>
