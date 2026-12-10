@@ -405,6 +405,78 @@
     display: none;
     }
 
+/* Modales Bootstrap: solo este componente recibe las variables y ajustes de MI UPC. */
+    .miupc-modal {
+    --bs-body-color: var(--text-main);
+    --bs-body-bg: var(--bg-surface);
+    --bs-border-color: var(--border-light);
+    --bs-border-color-translucent: var(--border-light);
+    --bs-border-width: 1px;
+    --bs-border-radius-lg: 12px;
+    --bs-modal-width: 540px;
+    font-family: inherit;
+    }
+
+    .miupc-modal .modal-content {
+    box-shadow: var(--shadow-md);
+    }
+
+    .miupc-modal .modal-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    }
+
+    .miupc-modal .modal-close {
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    }
+
+    .miupc-modal .wf-card {
+    margin-top: 16px;
+    margin-bottom: 0;
+    }
+
+    .miupc-modal .modal-footer {
+    gap: 10px;
+    padding: 16px;
+    }
+
+    .miupc-modal .modal-footer > button {
+    flex: 1 1 180px;
+    min-width: 0;
+    margin: 0;
+    font-family: inherit;
+    }
+
+    .miupc-modal .btn-destructive {
+    background-color: var(--upc-red);
+    border-color: var(--upc-red);
+    color: #ffffff;
+    }
+
+    .miupc-modal .btn-destructive:hover {
+    background-color: var(--upc-red-dark);
+    border-color: var(--upc-red-dark);
+    }
+
+    .miupc-modal button:focus-visible {
+    outline: 3px solid var(--upc-red);
+    outline-offset: 3px;
+    }
+
+    .miupc-modal button:disabled {
+    cursor: default;
+    opacity: 0.65;
+    }
+
 /*Responsive*/
     @media (max-width: 768px) {
     body {

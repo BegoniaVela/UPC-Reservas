@@ -130,11 +130,11 @@
             <p class="screen-subtitle">Un cubículo coincide con tu búsqueda</p>
 
             <div class="desktop-grid-2">
-            <div class="wf-card">
+            <div class="wf-card" data-espacio="cubiculo-07">
                 <h2 class="wf-card-title accent">Se liberó un cubículo</h2>
-                <p class="wf-text">Cubículo 07 · <span data-bind="sede">San Isidro</span></p>
+                <p class="wf-text"><span data-bind="cubiculo">Cubículo 07</span> · <span data-bind="sede">San Isidro</span></p>
                 <p class="wf-text"><span data-bind="fechaCorta">20 nov</span> · <span data-bind="horario">17:00–18:00</span></p>
-                <p class="wf-text">Capacidad: hasta <span data-bind="personas">4 personas</span></p>
+                <p class="wf-text">Capacidad: hasta <span data-bind="capacidadTexto">4 personas</span></p>
             </div>
 
             <div class="wf-card">
@@ -144,7 +144,7 @@
             </div>
 
             <div class="btn-group">
-            <a href="reserva.html" class="btn-primary">Ver cubículo disponible</a>
+            <a href="reserva.html?pantalla=w04" data-espacio-id="cubiculo-07" class="btn-primary">Ver cubículo disponible</a>
             </div>
 
             <p class="helper-note">El aviso no garantiza la reserva hasta que la confirmes.</p>
@@ -155,7 +155,7 @@
 
 
             <h1 class="screen-title">Espacios alternativos</h1>
-            <p class="screen-subtitle">Opciones en <span data-bind="sede">San Isidro</span></p>
+            <p class="screen-subtitle">Opciones en <span data-bind="sede" data-espacio="cubiculo-07">San Isidro</span></p>
 
             <div class="wf-card">
             <h2 class="wf-card-title">Búsqueda original</h2>
@@ -164,63 +164,63 @@
             </div>
 
             <div class="desktop-grid-2">
-            <div class="wf-card">
-                <h2 class="wf-card-title accent">Sala grupal 02 · Disponible</h2>
-                <p class="wf-text">Misma sede y horario</p>
-                <p class="wf-text">Hasta 6 personas · Piso 2</p>
+            <div class="wf-card" data-espacio="sala-grupal-02">
+                <h2 class="wf-card-title accent"><span data-bind="cubiculo">Sala grupal 02</span> · Disponible</h2>
+                <p class="wf-text"><span data-bind="sede">San Isidro</span> · Mismo horario</p>
+                <p class="wf-text">Hasta <span data-bind="capacidadTexto">6 personas</span> · <span data-bind="piso">Piso 2</span></p>
                 <p class="wf-text">Cambia el tipo de espacio</p>
                 <div class="btn-group">
-                <button type="button" class="btn-primary" data-show="screen-w19">Ver sala grupal 02</button>
+                <button type="button" class="btn-primary" data-show="screen-w19" data-espacio-id="sala-grupal-02">Ver sala grupal 02</button>
                 </div>
             </div>
 
-            <div class="wf-card">
-                <h2 class="wf-card-title">Cubículo 09 · Disponible</h2>
-                <p class="wf-text">Misma sede · Hasta <span data-bind="personas">4 personas</span></p>
+            <div class="wf-card" data-espacio="cubiculo-09">
+                <h2 class="wf-card-title"><span data-bind="cubiculo">Cubículo 09</span> · Disponible</h2>
+                <p class="wf-text"><span data-bind="sede">San Isidro</span> · Hasta <span data-bind="capacidadTexto">4 personas</span></p>
                 <p class="wf-text">18:00–19:00</p>
                 <p class="wf-text">Cambia el horario</p>
                 <div class="btn-group">
-                <button type="button" class="btn-secondary" data-show="screen-w19">Ver cubículo 09</button>
+                <button type="button" class="btn-secondary" data-show="screen-w19" data-espacio-id="cubiculo-09" data-horario="18:00–19:00">Ver cubículo 09</button>
                 </div>
             </div>
             </div>
         </section>
 
         <!-- Detalle de alternativa -->
-        <section id="screen-w19" class="wireframe-panel is-hidden" aria-label="Detalle de alternativa">
+        <section id="screen-w19" class="wireframe-panel is-hidden" data-espacio="seleccion" aria-label="Detalle de alternativa">
 
 
             <h1 class="screen-title">Detalle de alternativa</h1>
-            <p class="screen-subtitle">Sala grupal 02 · Disponible</p>
+            <p class="screen-subtitle"><span data-bind="cubiculo">Sala grupal 02</span> · Disponible</p>
 
             <div class="desktop-grid-2">
             <div class="wf-card">
-                <h2 class="wf-card-title">Mismo horario, otro espacio</h2>
+                <h2 class="wf-card-title">Espacio seleccionado</h2>
                 <p class="wf-text"><span data-bind="sede">San Isidro</span> · <span data-bind="fechaCorta">20 nov</span></p>
-                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · Biblioteca · Piso 2</p>
+                <p class="wf-text"><span data-bind="horario">17:00–18:00</span> · <span data-bind="ubicacion">Biblioteca (San Isidro) · Piso 2</span></p>
             </div>
 
             <div class="wf-card">
                 <h2 class="wf-card-title">Características</h2>
-                <p class="wf-text">Hasta 6 personas</p>
-                <p class="wf-text">Mesa grupal · Sillas · Enchufes</p>
+                <p class="wf-text">Hasta <span data-bind="capacidadTexto">6 personas</span></p>
+                <p class="wf-text" data-bind="caracteristicas">Mesa grupal · Sillas · Enchufes</p>
             </div>
             </div>
 
             <div class="wf-card">
             <h2 class="wf-card-title">Comparada con tu búsqueda</h2>
-            <p class="wf-text">Conserva sede, fecha y horario.</p>
-            <p class="wf-text">El tipo cambia de cubículo a sala grupal.</p>
+            <p class="wf-text">Revisa sede, fecha y horario.</p>
+            <p class="wf-text">Tipo: <span data-bind="tipo">Sala grupal</span></p>
             </div>
 
             <div class="btn-group">
-            <a href="reserva.html" class="btn-primary">Seleccionar sala grupal 02</a>
+            <a href="reserva.html?pantalla=w04" class="btn-primary">Seleccionar <span data-bind="cubiculo">Sala grupal 02</span></a>
             <button type="button" class="btn-secondary" data-show="screen-w18">Volver a alternativas</button>
             </div>
         </section>
 
         <!-- Editar búsqueda (Interactivo) -->
-        <section id="screen-w20" class="wireframe-panel is-hidden" aria-label="Editar búsqueda">
+        <section id="screen-w20" class="wireframe-panel is-hidden" aria-label="Editar búsqueda" data-editar-filtros>
 
             <h1 class="screen-title">Editar búsqueda</h1>
             <p class="screen-subtitle">Ajusta los filtros conservados</p>
@@ -303,7 +303,7 @@
             </div>
 
             <div class="btn-group">
-            <button type="button" class="btn-primary" data-show="screen-w21">Aplicar filtros</button>
+            <button type="button" class="btn-primary" data-show="screen-w21" data-aplicar-filtros>Aplicar filtros</button>
             <button type="button" class="btn-secondary" data-show="screen-w14">Volver sin aplicar</button>
             </div>
         </section>
@@ -322,12 +322,12 @@
                 <p class="wf-text"><span data-bind="tipo">Cubículo grupal</span> · <span data-bind="equipamiento">Con enchufes</span></p>
             </div>
 
-            <div class="wf-card">
-                <h2 class="wf-card-title accent">Cubículo 03 · Disponible</h2>
-                <p class="wf-text"><span data-bind="horario">16:00–17:00</span> · Hasta <span data-bind="personas">4 personas</span></p>
-                <p class="wf-text">Biblioteca (<span data-bind="sede">San Isidro</span>) · Pabellón B · Piso 1</p>
+            <div class="wf-card" data-espacio="cubiculo-03">
+                <h2 class="wf-card-title accent"><span data-bind="cubiculo">Cubículo 03</span> · Disponible</h2>
+                <p class="wf-text"><span data-bind="horario">16:00–17:00</span> · Hasta <span data-bind="capacidadTexto">4 personas</span></p>
+                <p class="wf-text"><span data-bind="ubicacion">Biblioteca (San Isidro) · Pabellón B · Piso 1</span></p>
                 <div class="btn-group">
-                <a href="reserva.html" class="btn-primary">Ver cubículo 03</a>
+                <a href="reserva.html?pantalla=w04" data-espacio-id="cubiculo-03" class="btn-primary">Ver cubículo 03</a>
                 </div>
             </div>
             </div>
